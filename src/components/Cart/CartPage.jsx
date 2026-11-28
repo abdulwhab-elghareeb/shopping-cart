@@ -1,5 +1,13 @@
+import CheckoutProduct from "./CheckoutProduct";
+
 export default function CartPage() {
   return (
-    <div>CartPage</div>
-  )
+    <main>
+      <ul>
+        <li>
+          <CheckoutProduct />
+        </li>
+      </ul>
+    </main>
+  );
 }
