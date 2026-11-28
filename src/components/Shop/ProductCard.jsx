@@ -1,3 +1,5 @@
+import { ProductQuantity } from "./ProductQuantity";
+
 export default function ProductCard() {
   return (
     <article>
@@ -6,9 +8,7 @@ export default function ProductCard() {
       <p>
         100<abbr>$</abbr>
       </p>
-      <button>Increment</button>
-      <input value="quantity"></input>
-      <button>Decrement</button>
+      <ProductQuantity />
       <button>Add to cart</button>
     </article>
   );
