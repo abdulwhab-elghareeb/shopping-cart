@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import NavBar from "../src/components/NavBar/NavBar";
+import NavBar from "../src/components/Navigation/NavBar";
 import { MemoryRouter } from "react-router";
 
 describe("NavBar component", () => {
@@ -25,7 +25,7 @@ describe("NavBar component", () => {
     const homeLink = screen.getByText(/home/i);
     const shopLink = screen.getByText(/shop/i);
     const cartLink = screen.getByText(/cart/i);
-    
+
     expect(homeLink.href.endsWith("/")).toBe(true);
     expect(shopLink.href.endsWith("shop")).toBe(true);
     expect(cartLink.href.endsWith("cart")).toBe(true);
