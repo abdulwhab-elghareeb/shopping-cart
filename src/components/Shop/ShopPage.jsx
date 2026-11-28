@@ -5,6 +5,7 @@ export default function ShopPage() {
   return (
     <Layout>
       <main>
+        <h1>Shop</h1>
         <ul>
           <li>
             <ProductCard />

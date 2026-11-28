@@ -5,6 +5,7 @@ export default function CartPage() {
   return (
     <Layout>
       <main>
+        <h1>Cart</h1>
         <ul>
           <li>
             <CheckoutProduct />
