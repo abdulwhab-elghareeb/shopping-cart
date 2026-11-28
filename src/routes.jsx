@@ -1,7 +1,7 @@
-import CartPage from "./components/CartPage/CartPage";
-import ErrorPage from "./components/ErrorPage/ErrorPage";
-import HomePage from "./components/HomePage/HomePage";
-import ShopPage from "./components/ShopPage/ShopPage";
+import CartPage from "./components/Cart/CartPage";
+import ErrorPage from "./components/Error/ErrorPage";
+import HomePage from "./components/Home/HomePage";
+import ShopPage from "./components/Shop/ShopPage";
 
 const routes = [
   {
