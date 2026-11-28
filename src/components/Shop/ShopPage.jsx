@@ -1,5 +1,13 @@
+import ProductCard from "./ProductCard";
+
 export default function ShopPage() {
   return (
-    <div>ShopPage</div>
-  )
+    <main>
+      <ul>
+        <li>
+          <ProductCard />
+        </li>
+      </ul>
+    </main>
+  );
 }
