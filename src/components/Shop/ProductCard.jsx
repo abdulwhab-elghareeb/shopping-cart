@@ -1,16 +1,10 @@
 import { useOutletContext } from "react-router";
-import { ProductQuantity } from "./ProductQuantity";
+import ProductQuantity from "./ProductQuantity";
+import { useState } from "react";
 
-export default function ProductCard({ product, setProducts }) {
-  const addToCart = useOutletContext();
-
-  const setQuantity = (newQuantity) => {
-    setProducts((ps) =>
-      ps.map((p) =>
-        p.id === product.id ? { ...p, quantity: newQuantity } : p,
-      ),
-    );
-  };
+export default function ProductCard({ product }) {
+  const { addToCart } = useOutletContext();
+  const [quantity, setQuantity] = useState(1);
 
   return (
     <article>
@@ -20,8 +14,8 @@ export default function ProductCard({ product, setProducts }) {
         {product.price}
         <abbr>$</abbr>
       </p>
-      <ProductQuantity quantity={product.quantity} setQuantity={setQuantity} />
-      <button onClick={() => addToCart(product)}>Add to cart</button>
+      <ProductQuantity quantity={quantity} setQuantity={setQuantity} />
+      <button onClick={() => addToCart(product, quantity)}>Add to cart</button>
     </article>
   );
 }

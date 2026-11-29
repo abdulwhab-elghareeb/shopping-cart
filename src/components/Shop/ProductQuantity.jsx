@@ -1,6 +1,6 @@
 import QuantityInput from "./QuantityInput";
 
-export function ProductQuantity({ quantity, setQuantity }) {
+export default function ProductQuantity({ quantity, setQuantity }) {
   const max = 99;
   const min = 1;
   const isValueInRange = (value) => value >= min && value <= max;

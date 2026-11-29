@@ -1,11 +1,6 @@
 import { Link } from "react-router";
 
-export default function NavBar({ cart = [] }) {
-  const productsCount = cart.reduce(
-    (sum, product) => sum + product.quantity,
-    0,
-  );
-  
+export default function NavBar({ productsCount }) {
   return (
     <ul>
       <li>

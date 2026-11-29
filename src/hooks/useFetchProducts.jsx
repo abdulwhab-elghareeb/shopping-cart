@@ -16,7 +16,7 @@ export default function useFetchProducts() {
 
         setProducts(
           productsData.map((product) => {
-            return { ...product, quantity: 1 };
+            return { ...product, quantity: 0 };
           }),
         );
       } catch (error) {

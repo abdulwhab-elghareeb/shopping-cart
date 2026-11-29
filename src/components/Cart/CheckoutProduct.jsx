@@ -1,12 +1,25 @@
-export default function CheckoutProduct() {
+import { useOutletContext } from "react-router";
+import ProductQuantity from "../Shop/ProductQuantity";
+import curry from "../../utils/curry";
+
+export default function CheckoutProduct({ product }) {
+  const { updateQuantity, removeProduct } = useOutletContext();
+  const curriedUpdate = curry(updateQuantity);
+
   return (
     <article>
-      <img width={200} height={200} />
-      <p>Product Name</p>
+      <img src={product.image} width={60} height={60} />
+      <p>{product.title}</p>
       <p>
-        100<abbr>$</abbr>
+        {product.price}
+        <abbr>$</abbr>
       </p>
-      <p>quantity</p>
+      <p>{product.quantity}</p>
+      <ProductQuantity
+        quantity={product.quantity}
+        setQuantity={curriedUpdate(product)}
+      />
+      <button onClick={() => removeProduct(product)}>Remove</button>
     </article>
   );
 }

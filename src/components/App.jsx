@@ -4,12 +4,50 @@ import { useState } from "react";
 
 export default function App() {
   const [cart, setCart] = useState([]);
-  const addToCart = (product) => setCart([...cart, product]);
+
+  function addToCart(newProduct, quantity) {
+    const newCart = [...cart];
+    const repeatedIdx = newCart.findIndex(
+      (product) => product.id === newProduct.id,
+    );
+
+    if (repeatedIdx !== -1) {
+      const newQuantity = newProduct.quantity + newCart[repeatedIdx].quantity;
+      updateQuantity(newProduct, newQuantity);
+    } else {
+      newProduct.quantity = quantity;
+      newCart.push(newProduct);
+    }
+
+    setCart(newCart);
+  }
+
+  function updateQuantity(toBeUpdated, newQuantity) {
+    const newCart = [...cart];
+
+    setCart(
+      newCart.map((product) => {
+        if (product.id === toBeUpdated.id) {
+          product.quantity = newQuantity;
+        }
+        return product;
+      }),
+    );
+  }
+
+  function removeProduct(toBeRemoved) {
+    setCart(cart.filter((product) => product.id !== toBeRemoved.id));
+  }
+
+  const productsCount = cart.reduce(
+    (sum, product) => sum + product.quantity,
+    0,
+  );
 
   return (
     <>
-      <NavBar cart={cart} />
-      <Outlet context={addToCart} />
+      <NavBar productsCount={productsCount} />
+      <Outlet context={{ cart, addToCart, updateQuantity, removeProduct }} />
     </>
   );
 }
