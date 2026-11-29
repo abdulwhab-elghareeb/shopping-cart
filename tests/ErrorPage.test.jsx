@@ -1,28 +1,32 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { createMemoryRouter, RouterProvider } from "react-router";
+import { createMemoryRouter, RouterProvider, MemoryRouter } from "react-router";
 import routes from "../src/routes";
-import userEvent from "@testing-library/user-event";
-
-vi.mock("../src/components/Home/HomePage.jsx", () => ({
-  default: () => <h1>Home</h1>,
-}));
+import * as NavBarModule from "../src/components/Navigation/NavBar";
+import ErrorPage from "../src/components/Error/ErrorPage";
 
 describe("ErrorPage", () => {
-  it("renders link that redirects to home page", async () => {
+  it("renders h1, h2 and an img", () => {
+    render(
+      <MemoryRouter>
+        <ErrorPage />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
+    expect(screen.getByRole("img")).toBeInTheDocument();
+  });
+
+  it("renders the NavBar", async () => {
     const router = createMemoryRouter(routes, {
       initialEntries: ["/non-existing-route"],
     });
-    
-    const user = userEvent.setup();
+
+    const navSpy = vi.spyOn(NavBarModule, "default");
 
     render(<RouterProvider router={router} />);
 
-    const homeLink = screen.getByRole("link");
-
-    await user.click(homeLink);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /Home/i,
-    );
+    expect(navSpy).toHaveBeenCalled();
   });
 });
