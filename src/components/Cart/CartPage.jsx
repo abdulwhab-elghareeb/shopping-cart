@@ -12,17 +12,22 @@ export default function CartPage() {
   return (
     <main>
       <h1>Cart</h1>
-      <ul>
-        {cart.map((product) => (
-          <li key={product.id}>
-            <CheckoutProduct product={product} />
-          </li>
-        ))}
-      </ul>
-      {total && (
-        <p>
-          <strong>Total: {total} </strong>
-        </p>
+      {cart.length ? (
+        <>
+          <ul>
+            {cart.map((product) => (
+              <li key={product.id}>
+                <CheckoutProduct product={product} />
+              </li>
+            ))}
+          </ul>
+
+          <p>
+            <strong>Total: {total} </strong>
+          </p>
+        </>
+      ) : (
+        <h2>Your cart is empty...</h2>
       )}
     </main>
   );
