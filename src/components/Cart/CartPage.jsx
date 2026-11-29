@@ -1,8 +1,13 @@
 import { useOutletContext } from "react-router";
 import CheckoutProduct from "./CheckoutProduct";
+import limitDecimals from "../../utils/limitDecimals";
 
 export default function CartPage() {
   const { cart } = useOutletContext();
+
+  const total = limitDecimals(
+    cart.reduce((sum, product) => sum + product.price * product.quantity, 0),
+  );
 
   return (
     <main>
@@ -14,6 +19,11 @@ export default function CartPage() {
           </li>
         ))}
       </ul>
+      {total && (
+        <p>
+          <strong>Total: {total} </strong>
+        </p>
+      )}
     </main>
   );
 }
