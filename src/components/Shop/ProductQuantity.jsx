@@ -1,9 +1,6 @@
-import { useState } from "react";
 import QuantityInput from "./QuantityInput";
 
-export function ProductQuantity() {
-  const [quantity, setQuantity] = useState(1);
-
+export function ProductQuantity({ quantity, setQuantity }) {
   const max = 99;
   const min = 1;
   const isValueInRange = (value) => value >= min && value <= max;

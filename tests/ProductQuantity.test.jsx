@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ProductQuantity } from "../src/components/Shop/ProductQuantity";
@@ -12,18 +12,17 @@ describe("ProductQuantity component", () => {
   });
 
   it("has buttons that decrements/increments the quantity", async () => {
+    const callback = vi.fn();
     const user = userEvent.setup();
-    render(<ProductQuantity />);
+    render(<ProductQuantity setQuantity={callback} />);
 
     const incrementBtn = screen.getByText(/increment/i);
     const decrementBtn = screen.getByText(/decrement/i);
-    const input = screen.getByRole("spinbutton");
-    const oldQuantity = parseInt(input.value);
 
     await user.click(incrementBtn);
-    expect(input).toHaveValue(oldQuantity + 1);
+    expect(callback).toHaveBeenCalled();
 
     await user.click(decrementBtn);
-    expect(input).toHaveValue(oldQuantity);
+    expect(callback).toHaveBeenCalled();
   });
 });

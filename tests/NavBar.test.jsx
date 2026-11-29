@@ -4,35 +4,22 @@ import NavBar from "../src/components/Navigation/NavBar";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import routes from "../src/routes";
 import userEvent from "@testing-library/user-event";
-import Layout from "../src/components/Layout/Layout";
 
 vi.mock("../src/components/Home/HomePage.jsx", () => {
   return {
-    default: () => (
-      <Layout>
-        <h1>HomePage</h1>
-      </Layout>
-    ),
+    default: () => <h1>1</h1>,
   };
 });
 
 vi.mock("../src/components/Shop/ShopPage.jsx", () => {
   return {
-    default: () => (
-      <Layout>
-        <h1>ShopPage</h1>
-      </Layout>
-    ),
+    default: () => <h1>2</h1>,
   };
 });
 
 vi.mock("../src/components/Cart/CartPage.jsx", () => {
   return {
-    default: () => (
-      <Layout>
-        <h1>CartPage</h1>
-      </Layout>
-    ),
+    default: () => <h1>3</h1>,
   };
 });
 
@@ -54,25 +41,19 @@ describe("NavBar component", () => {
 
     render(<RouterProvider router={router} />);
 
-    const homeLink = screen.getByText(/home$/i);
-    const shopLink = screen.getByText(/shop$/i);
-    const cartLink = screen.getByText(/cart$/i);
+    const homeLink = screen.getByText(/home/i);
+    const shopLink = screen.getByText(/shop/i);
+    const cartLink = screen.getByText(/cart/i);
 
     await user.click(homeLink);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /home/i,
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("1");
 
     await user.click(shopLink);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /shop/i,
-    );
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("2");
 
     await user.click(cartLink);
     waitFor(() =>
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-        /cart/i,
-      ),
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("3"),
     );
   });
 });
