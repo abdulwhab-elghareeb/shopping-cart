@@ -1,5 +1,15 @@
+import { Outlet } from "react-router";
+import NavBar from "./Navigation/NavBar";
+import { useState } from "react";
+
 export default function App() {
+  const [cart, setCart] = useState([]);
+  const addToCart = (product) => setCart([...cart, product]);
+
   return (
-    <div>This is my app!</div>
-  )
+    <>
+      <NavBar cart={cart} />
+      <Outlet context={addToCart} />
+    </>
+  );
 }
