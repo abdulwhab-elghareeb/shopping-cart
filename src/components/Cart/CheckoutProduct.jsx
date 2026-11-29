@@ -11,10 +11,10 @@ export default function CheckoutProduct({ product }) {
       <img src={product.image} width={60} height={60} />
       <p>{product.title}</p>
       <p>
-        {product.price}
+        Price: {product.price}
         <abbr>$</abbr>
       </p>
-      <p>{product.quantity}</p>
+      <p>Quantity: {product.quantity}</p>
       <ProductQuantity
         quantity={product.quantity}
         setQuantity={curriedUpdate(product)}

@@ -1,11 +1,12 @@
-import { Link } from "react-router";
+import NavBar from "../Navigation/NavBar";
 
 export default function ErrorPage() {
   return (
     <section>
-      <h1>Route doesn't exist</h1>
+      <h1>This Route doesn't exist...</h1>
+      <h2>All available routes are:</h2>
+      <NavBar />
       <img width={200} height={200} />
-      <Link to="/">Return Home</Link>
     </section>
   );
 }

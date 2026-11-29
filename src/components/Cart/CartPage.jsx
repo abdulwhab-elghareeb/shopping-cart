@@ -23,7 +23,7 @@ export default function CartPage() {
           </ul>
 
           <p>
-            <strong>Total: {total} </strong>
+            <strong>Total: {total}<abbr>$</abbr> </strong>
           </p>
         </>
       ) : (
