@@ -1,6 +1,9 @@
+import { useOutletContext } from "react-router";
 import { ProductQuantity } from "./ProductQuantity";
 
 export default function ProductCard() {
+  const addToCart = useOutletContext();
+
   return (
     <article>
       <img width={200} height={200} />
@@ -9,7 +12,7 @@ export default function ProductCard() {
         100<abbr>$</abbr>
       </p>
       <ProductQuantity />
-      <button>Add to cart</button>
+      <button onClick={() => addToCart("hi")}>Add to cart</button>
     </article>
   );
 }

@@ -31,6 +31,7 @@ export function ProductQuantity() {
     if (target.value === "") return setQuantity(target.value);
     if (isValueInRange(value)) return setQuantity(value);
   }
+
   return (
     <>
       <button onClick={handleIncrement}>Increment</button>
