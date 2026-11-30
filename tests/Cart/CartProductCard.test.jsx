@@ -27,6 +27,6 @@ describe("CardProductCard component", () => {
       screen.getByText(new RegExp(product.quantity, "i")),
     ).toBeInTheDocument();
     expect(screen.getByRole("img").src).toContain(product.image);
-    expect(screen.getByText(/remove/i)).toBeInTheDocument()
+    expect(screen.getByText(/remove/i)).toBeInTheDocument();
   });
 });

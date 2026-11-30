@@ -7,6 +7,6 @@ describe("HomePage component", () => {
     render(<HomePage />);
 
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole("img")).toBeInTheDocument()
+    expect(screen.getByRole("img")).toBeInTheDocument();
   });
 });

@@ -18,9 +18,9 @@ describe("ProductQuantity component", () => {
 
     const incrementBtn = screen.getByText(/increment/i);
     const decrementBtn = screen.getByText(/decrement/i);
-    const input = screen.getByRole("spinbutton")
+    const input = screen.getByRole("spinbutton");
 
-    expect(input).toHaveValue(0)
+    expect(input).toHaveValue(0);
 
     await user.click(incrementBtn);
     expect(callback).toHaveBeenCalled();

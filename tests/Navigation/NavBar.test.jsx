@@ -21,7 +21,6 @@ describe("NavBar component", () => {
     const router = createMemoryRouter(routes);
     const user = userEvent.setup();
 
-    
     const homeSpy = vi.spyOn(
       await import("../../src/components/Home/HomePage"),
       "default",
@@ -31,12 +30,12 @@ describe("NavBar component", () => {
       await import("../../src/components/Shop/ShopPage"),
       "default",
     );
-    
+
     const cartSpy = vi.spyOn(
       await import("../../src/components/Cart/CartPage"),
       "default",
     );
-    
+
     render(<RouterProvider router={router} />);
 
     const homeLink = screen.getByText(/home/i);
