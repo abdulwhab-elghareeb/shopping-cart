@@ -6,9 +6,7 @@ import ProductCard from "../../src/components/Shop/ProductCard";
 // Mock the useOutletContext function
 vi.mock("react-router", () => ({
   useOutletContext: () => ({
-    data: {
-      addToCart: vi.fn(),
-    },
+    data: {},
   }),
 }));
 
