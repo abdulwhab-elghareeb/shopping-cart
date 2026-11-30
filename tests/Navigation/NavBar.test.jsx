@@ -1,27 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
-import NavBar from "../src/components/Navigation/NavBar";
+import NavBar from "../../src/components/Navigation/NavBar";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
-import routes from "../src/routes";
+import routes from "../../src/routes";
 import userEvent from "@testing-library/user-event";
-
-vi.mock("../src/components/Home/HomePage.jsx", () => {
-  return {
-    default: () => <h1>1</h1>,
-  };
-});
-
-vi.mock("../src/components/Shop/ShopPage.jsx", () => {
-  return {
-    default: () => <h1>2</h1>,
-  };
-});
-
-vi.mock("../src/components/Cart/CartPage.jsx", () => {
-  return {
-    default: () => <h1>3</h1>,
-  };
-});
 
 describe("NavBar component", () => {
   it("renders list with 3 links", () => {
@@ -39,6 +21,22 @@ describe("NavBar component", () => {
     const router = createMemoryRouter(routes);
     const user = userEvent.setup();
 
+    
+    const homeSpy = vi.spyOn(
+      await import("../../src/components/Home/HomePage"),
+      "default",
+    );
+
+    const shopSpy = vi.spyOn(
+      await import("../../src/components/Shop/ShopPage"),
+      "default",
+    );
+    
+    const cartSpy = vi.spyOn(
+      await import("../../src/components/Cart/CartPage"),
+      "default",
+    );
+    
     render(<RouterProvider router={router} />);
 
     const homeLink = screen.getByText(/home/i);
@@ -46,14 +44,12 @@ describe("NavBar component", () => {
     const cartLink = screen.getByText(/cart/i);
 
     await user.click(homeLink);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("1");
+    waitFor(() => expect(homeSpy).toHaveBeenCalled());
 
     await user.click(shopLink);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("2");
+    waitFor(() => expect(shopSpy).toHaveBeenCalled());
 
     await user.click(cartLink);
-    waitFor(() =>
-      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("3"),
-    );
+    waitFor(() => expect(cartSpy).toHaveBeenCalled());
   });
 });

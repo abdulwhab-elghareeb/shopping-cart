@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import QuantityInput from "../src/components/Shop/QuantityInput";
+import QuantityInput from "../../src/components/Shop/QuantityInput";
 
 describe("QuantityInput component", () => {
   it("renders input with type number", () => {

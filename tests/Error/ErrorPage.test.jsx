@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, MemoryRouter } from "react-router";
-import routes from "../src/routes";
-import * as NavBarModule from "../src/components/Navigation/NavBar";
-import ErrorPage from "../src/components/Error/ErrorPage";
+import routes from "../../src/routes";
+import * as NavBarModule from "../../src/components/Navigation/NavBar";
+import ErrorPage from "../../src/components/Error/ErrorPage";
 
 describe("ErrorPage", () => {
   it("renders h1, h2 and an img", () => {

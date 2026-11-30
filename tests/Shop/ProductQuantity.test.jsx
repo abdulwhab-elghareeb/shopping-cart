@@ -1,12 +1,11 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ProductQuantity from "../src/components/Shop/ProductQuantity";
+import ProductQuantity from "../../src/components/Shop/ProductQuantity";
 
 describe("ProductQuantity component", () => {
   it("renders 2 buttons and 1 input", () => {
     render(<ProductQuantity />);
-    screen.debug();
 
     expect(screen.getAllByRole("button")).toHaveLength(2);
     expect(screen.getByRole("spinbutton")).toBeInTheDocument();
