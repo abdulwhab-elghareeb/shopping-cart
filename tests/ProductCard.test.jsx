@@ -4,17 +4,13 @@ import userEvent from "@testing-library/user-event";
 import ProductCard from "../src/components/Shop/ProductCard";
 
 // Mock the useOutletContext function
-vi.mock(import("react-router"), async (importOriginal) => {
-  const originalModule = await importOriginal();
-  return {
-    ...originalModule,
-    useOutletContext: () => ({
-      data: {
-        addToCart: vi.fn(),
-      },
-    }),
-  };
-});
+vi.mock(import("react-router"), () => ({
+  useOutletContext: () => ({
+    data: {
+      addToCart: vi.fn(),
+    },
+  }),
+}));
 
 describe("ProductCard component", () => {
   it("displays the values of a product correctly", () => {

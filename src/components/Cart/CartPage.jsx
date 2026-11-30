@@ -1,5 +1,5 @@
+import CartProducts from "./CartProducts";
 import { useOutletContext } from "react-router";
-import CheckoutProduct from "./CheckoutProduct";
 import limitDecimals from "../../utils/limitDecimals";
 
 export default function CartPage() {
@@ -14,16 +14,12 @@ export default function CartPage() {
       <h1>Cart</h1>
       {cart.length ? (
         <>
-          <ul>
-            {cart.map((product) => (
-              <li key={product.id}>
-                <CheckoutProduct product={product} />
-              </li>
-            ))}
-          </ul>
-
+          <CartProducts cart={cart} />
           <p>
-            <strong>Total: {total}<abbr>$</abbr> </strong>
+            <strong>
+              Total: {total}
+              <abbr>$</abbr>{" "}
+            </strong>
           </p>
         </>
       ) : (
