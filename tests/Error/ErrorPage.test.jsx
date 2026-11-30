@@ -6,7 +6,7 @@ import * as NavBarModule from "../../src/components/Navigation/NavBar";
 import ErrorPage from "../../src/components/Error/ErrorPage";
 
 describe("ErrorPage", () => {
-  it("renders h1, h2 and an img", () => {
+  it("renders an h1, an h2 and an img", () => {
     render(
       <MemoryRouter>
         <ErrorPage />

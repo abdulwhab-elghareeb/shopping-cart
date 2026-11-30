@@ -33,7 +33,7 @@ describe("Products component", () => {
     await waitForElementToBeRemoved(() => screen.getByText(/loading/i));
   });
 
-  it("renders the product when the api request success", async () => {
+  it("renders the product when the api request successes", async () => {
     render(<Products />);
 
     expect(await screen.findByText("placeholder")).toBeInTheDocument();

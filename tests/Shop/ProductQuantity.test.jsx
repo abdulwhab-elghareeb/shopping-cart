@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import ProductQuantity from "../../src/components/Shop/ProductQuantity";
 
 describe("ProductQuantity component", () => {
-  it("renders 2 buttons and 1 input", () => {
+  it("renders two buttons and one input", () => {
     render(<ProductQuantity />);
 
     expect(screen.getAllByRole("button")).toHaveLength(2);

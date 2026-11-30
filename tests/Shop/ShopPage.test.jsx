@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import ShopPage from "../../src/components/Shop/ShopPage";
 
 describe("ShopPage component", () => {
-  it("renders h1 and Products component", async () => {
+  it("renders an h1 and a Products component", async () => {
     const spy = vi.spyOn(
       await import("../../src/components/Shop/Products"),
       "default",
