@@ -1,0 +1,17 @@
+.productQuantity {
+  display: flex;
+  place-content: center;
+  gap: 0.2rem;
+
+  button {
+    background-color: transparent;
+    border: none;
+
+    will-change: scale;
+    transition: scale 200ms;
+
+    &:hover {
+      scale: 1.15;
+    }
+  }
+}

@@ -1,2 +1,6 @@
 :root {
+  --text-primary: hsl(0 0 20);
+  --price-color: hsl(97, 56%, 26%);
+  --card-img-bg: hsl(0, 0%, 93%);
+  --shadow: rgba(99, 99, 99, 0.2) 0px 1px 6px 0px;
 }

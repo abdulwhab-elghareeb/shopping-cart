@@ -1,9 +1,13 @@
 .wrapper {
-  max-width: 1250px;
-  margin-inline: auto;
+  max-width: 1624px;
+  margin: 3rem auto;
+  padding: 3rem;
 }
 
 body {
+  padding: 1rem;
+  color: var(--text-primary);
+
   font-family:
     system-ui,
     -apple-system,

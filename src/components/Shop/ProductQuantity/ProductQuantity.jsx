@@ -1,4 +1,7 @@
-import QuantityInput from "./QuantityInput";
+import QuantityInput from "../QuantityInput/QuantityInput";
+import ChevronRight from "lucide-react/icons/chevron-right";
+import ChevronLeft from "lucide-react/icons/chevron-left";
+import styles from "./ProductQuantity.module.css";
 
 export default function ProductQuantity({
   quantity,
@@ -33,15 +36,21 @@ export default function ProductQuantity({
   }
 
   return (
-    <>
-      <button onClick={handleIncrement}>Increment</button>
+    <div className={styles.productQuantity}>
+      <button onClick={handleDecrement} aria-label="Decrement">
+        <ChevronLeft />
+      </button>
+
       <QuantityInput
         quantity={quantity}
         handleChange={handleChange}
         min={min}
         max={max}
       />
-      <button onClick={handleDecrement}>Decrement</button>
-    </>
+
+      <button onClick={handleIncrement} aria-label="Increment">
+        <ChevronRight />
+      </button>
+    </div>
   );
 }
