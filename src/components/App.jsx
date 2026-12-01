@@ -12,8 +12,8 @@ export default function App() {
     );
 
     if (repeatedIdx !== -1) {
-      const newQuantity = newProduct.quantity + newCart[repeatedIdx].quantity;
-      updateQuantity(newProduct, newQuantity);
+      const newQuantity = quantity + newCart[repeatedIdx].quantity;
+      updateQuantity(newCart[repeatedIdx], newQuantity);
     } else {
       newProduct.quantity = quantity;
       newCart.push(newProduct);
@@ -23,6 +23,8 @@ export default function App() {
   }
 
   function updateQuantity(toBeUpdated, newQuantity) {
+    if (newQuantity > 99) newQuantity = 99;
+
     const newCart = [...cart];
 
     setCart(
