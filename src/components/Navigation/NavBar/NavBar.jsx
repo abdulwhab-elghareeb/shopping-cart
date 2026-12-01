@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import styles from "./NavBar.module.css";
+import ShoppingCart from "lucide-react/icons/shopping-cart";
 
 export default function NavBar({ productsCount }) {
   return (
@@ -11,7 +12,10 @@ export default function NavBar({ productsCount }) {
         <Link to="/shop">Shop</Link>
       </li>
       <li>
-        <Link to="/cart">Cart {productsCount}</Link>
+        <Link to="/cart" aria-label="Cart Page">
+          <ShoppingCart strokeWidth={1.5} className={styles.shoppingCart} />
+          {productsCount}
+        </Link>
       </li>
     </ul>
   );

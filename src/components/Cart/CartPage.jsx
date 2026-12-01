@@ -1,4 +1,4 @@
-import CartProducts from "./CartProducts";
+import CartProducts from "./CartProducts/CartProducts";
 import { useOutletContext } from "react-router";
 import limitDecimals from "../../utils/limitDecimals";
 
@@ -10,7 +10,7 @@ export default function CartPage() {
   );
 
   return (
-    <main>
+    <main className="wrapper">
       <h1>Cart</h1>
       {cart.length ? (
         <>
