@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, MemoryRouter } from "react-router";
 import routes from "../../src/routes";
-import * as NavBarModule from "../../src/components/Navigation/NavBar";
+import * as NavBarModule from "../../src/components/Navigation/NavBar/NavBar";
 import ErrorPage from "../../src/components/Error/ErrorPage";
 
 describe("ErrorPage", () => {

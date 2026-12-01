@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import CartProducts from "../../src/components/Cart/CartProducts";
+import CartProducts from "../../src/components/Cart/CartProducts/CartProducts";
 
 describe("CardProducts component", () => {
   it("renders the cart as a list of CartProductCard components", async () => {

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ProductQuantity from "../../src/components/Shop/ProductQuantity";
+import ProductQuantity from "../../src/components/Shop/ProductQuantity/ProductQuantity";
 
 describe("ProductQuantity component", () => {
   it("renders two buttons and one input", () => {
@@ -18,8 +18,8 @@ describe("ProductQuantity component", () => {
     const user = userEvent.setup();
     render(<ProductQuantity quantity={counter} setQuantity={callback} />);
 
-    const incrementBtn = screen.getByText(/increment/i);
-    const decrementBtn = screen.getByText(/decrement/i);
+    const incrementBtn = screen.getByLabelText(/increment/i);
+    const decrementBtn = screen.getByLabelText(/decrement/i);
     const input = screen.getByRole("spinbutton");
 
     expect(input).toHaveValue(3);
@@ -46,7 +46,7 @@ describe("ProductQuantity component", () => {
       />,
     );
 
-    const incrementBtn = screen.getByText(/increment/i);
+    const incrementBtn = screen.getByLabelText(/increment/i);
 
     await user.click(incrementBtn);
     expect(counter).toBe(2);
@@ -66,7 +66,7 @@ describe("ProductQuantity component", () => {
       />,
     );
 
-    const decrementBtn = screen.getByText(/decrement/i);
+    const decrementBtn = screen.getByLabelText(/decrement/i);
 
     await user.click(decrementBtn);
     expect(counter).toBe(4);

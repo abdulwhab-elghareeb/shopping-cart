@@ -5,7 +5,7 @@ import ShopPage from "../../src/components/Shop/ShopPage";
 describe("ShopPage component", () => {
   it("renders an h1 and a Products component", async () => {
     const spy = vi.spyOn(
-      await import("../../src/components/Shop/Products"),
+      await import("../../src/components/Shop/Products/Products"),
       "default",
     );
 

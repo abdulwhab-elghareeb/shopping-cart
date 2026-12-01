@@ -4,9 +4,9 @@ import {
   screen,
   waitForElementToBeRemoved,
 } from "@testing-library/react";
-import Products from "../../src/components/Shop/Products";
+import Products from "../../src/components/Shop/Products/Products";
 
-vi.mock("../../src/components/Shop/ProductCard.jsx", () => ({
+vi.mock("../../src/components/Shop/ProductCard/ProductCard.jsx", () => ({
   default: ({ product }) => <h3>{product.title}</h3>,
 }));
 

@@ -33,8 +33,8 @@ describe("App component", () => {
     render(<RouterProvider router={router} />);
 
     const cart = await screen.findByText(/cart/i);
-    const [increment1] = screen.getAllByText(/increment/i);
-    const [decrement1] = screen.getAllByText(/decrement/i);
+    const [increment1] = screen.getAllByLabelText(/increment/i);
+    const [decrement1] = screen.getAllByLabelText(/decrement/i);
     const [quantityInput1, quantityInput2] = screen.getAllByRole("spinbutton");
     const [add1, add2] = screen.getAllByText(/add/i);
 
@@ -74,7 +74,7 @@ describe("App component", () => {
     expect(screen.getByText(/bar/i)).toBeInTheDocument();
 
     const [bazCartQuantity] = screen.getAllByRole("spinbutton");
-    const [bazIncrement] = screen.getAllByText(/increment/i);
+    const [bazIncrement] = screen.getAllByLabelText(/increment/i);
     const [bazRemove] = screen.getAllByText(/remove/i);
 
     await user.click(bazIncrement);
@@ -109,7 +109,7 @@ describe("App component", () => {
 
     const cart = await screen.findByText(/cart/i);
     const bazProductAdd = screen.getByText(/add/i);
-    const bazDecrement = screen.getByText(/decrement/i);
+    const bazDecrement = screen.getByLabelText(/decrement/i);
 
     await user.click(bazDecrement);
     await user.click(bazProductAdd);
@@ -132,7 +132,7 @@ describe("App component", () => {
 
     const cart = await screen.findByText(/cart/i);
 
-    await user.click(screen.getByText(/increment/i));
+    await user.click(screen.getByLabelText(/increment/i));
     await user.click(screen.getByText(/add/i));
 
     await user.click(cart);
@@ -141,7 +141,7 @@ describe("App component", () => {
     const shop = screen.getByText(/shop/i);
     await user.click(shop);
 
-    await user.click(screen.getByText(/increment/i));
+    await user.click(screen.getByLabelText(/increment/i));
     await user.click(screen.getByText(/add/i));
 
     expect(cart).toHaveTextContent(/cart 2/i);

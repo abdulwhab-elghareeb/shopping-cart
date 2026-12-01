@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import ProductCard from "../../src/components/Shop/ProductCard";
+import ProductCard from "../../src/components/Shop/ProductCard/ProductCard";
 
 // Mock the useOutletContext function
 vi.mock("react-router", () => ({
@@ -32,10 +32,10 @@ describe("ProductCard component", () => {
 
     expect(screen.getByDisplayValue(1)).toBeInTheDocument();
 
-    await user.click(screen.getByText(/increment/i));
+    await user.click(screen.getByLabelText(/increment/i));
     expect(screen.getByDisplayValue(2)).toBeInTheDocument();
 
-    await user.click(screen.getByText(/decrement/i));
+    await user.click(screen.getByLabelText(/decrement/i));
     expect(screen.getByDisplayValue(1)).toBeInTheDocument();
   });
 });

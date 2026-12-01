@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import CartPage from "../../src/components/Cart/CartPage";
+import CartPage from "../../src/components/Cart/CartPage.jsx";
 import * as reactRouter from "react-router";
 
 vi.mock("react-router", () => ({
@@ -15,7 +15,7 @@ vi.mock("react-router", () => ({
 describe("CartPage component", async () => {
   const contextSpy = vi.spyOn(reactRouter, "useOutletContext");
   const productsSpy = vi.spyOn(
-    await import("../../src/components/Cart/CartProducts.jsx"),
+    await import("../../src/components/Cart/CartProducts/CartProducts.jsx"),
     "default",
   );
 
