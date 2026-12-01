@@ -42,10 +42,12 @@
   font-weight: 500;
   background-color: hsl(97, 100%, 87%);
   
-  will-change: opacity;
-  transition: opacity 200ms;
+  transition: opacity 200ms, translate 200ms;
 
   &:hover {
     opacity: 0.8;
+  }
+  &:active {
+   translate: 0 0.1rem;
   }
 }
