@@ -7,6 +7,7 @@ export default function QuantityInput({ quantity, handleChange, min, max }) {
       min={min}
       max={max}
       onChange={handleChange}
+      name="quantity"
     ></input>
   );
 }

@@ -1,8 +1,9 @@
 import { Link } from "react-router";
+import styles from "./NavBar.module.css";
 
 export default function NavBar({ productsCount }) {
   return (
-    <ul>
+    <ul className={styles.navBar}>
       <li>
         <Link to="/">Home</Link>
       </li>

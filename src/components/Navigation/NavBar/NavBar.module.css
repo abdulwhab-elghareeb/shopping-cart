@@ -1,0 +1,23 @@
+.navBar {
+  composes: wrapper from "../../../global-styles/globals.css";
+
+  counter-reset: linksCounter;
+
+  display: flex;
+  padding: 0 5rem;
+  justify-content: space-evenly;
+
+  font-size: 1.2rem;
+
+  a {
+    counter-increment: linksCounter;
+    color: black;
+    text-align: center;
+
+    &::before {
+      content: counter(linksCounter, decimal-leading-zero);
+      margin-inline-end: 0.4rem;
+      font-size: 0.9rem;
+    }
+  }
+}

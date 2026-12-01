@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
-import NavBar from "../../src/components/Navigation/NavBar";
+import NavBar from "../../src/components/Navigation/NavBar/NavBar";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import routes from "../../src/routes";
 import userEvent from "@testing-library/user-event";

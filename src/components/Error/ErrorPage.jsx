@@ -1,4 +1,4 @@
-import NavBar from "../Navigation/NavBar";
+import NavBar from "../Navigation/NavBar/NavBar";
 
 export default function ErrorPage() {
   return (

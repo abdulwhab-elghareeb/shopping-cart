@@ -1,5 +1,7 @@
+import "../global-styles/globals.css";
+
 import { Outlet } from "react-router";
-import NavBar from "./Navigation/NavBar";
+import NavBar from "./Navigation/NavBar/NavBar";
 import { useState } from "react";
 
 export default function App() {
