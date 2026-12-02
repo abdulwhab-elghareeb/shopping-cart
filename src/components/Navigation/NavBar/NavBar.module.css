@@ -11,13 +11,21 @@
 
   a {
     counter-increment: linksCounter;
+    position: relative;
+
     color: black;
     text-align: center;
+
+    transition: opacity 200ms;
 
     &::before {
       content: counter(linksCounter, decimal-leading-zero) / "";
       margin-inline-end: 0.4rem;
       font-size: 0.9rem;
+    }
+
+    &:hover {
+      opacity: 0.7;
     }
   }
 }
@@ -27,5 +35,5 @@
 }
 
 .active {
-  text-decoration: underline;
+  font-weight: 500;
 }

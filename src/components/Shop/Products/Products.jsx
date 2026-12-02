@@ -1,14 +1,13 @@
 import useFetchProducts from "../../../hooks/useFetchProducts";
+import ProductsLoading from "../../ProductsLoading/ProductsLoading";
 import ProductCard from "../ProductCard/ProductCard";
-import styles from "./Products.module.css"
+import styles from "./Products.module.css";
 
 export default function Products() {
-  const { products, setProducts, error, loading } = useFetchProducts(
-    "https://fakestoreapi.com/products",
-  );
+  const { products, setProducts, error, loading } = useFetchProducts();
 
   // TODO: show the loading on the cards instead
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <ProductsLoading />;
   if (error) return <p>{error.message}</p>;
 
   return (

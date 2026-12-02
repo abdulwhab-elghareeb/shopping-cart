@@ -1,0 +1,15 @@
+.loader {
+  animation: rotate 1s linear infinite;
+  position: relative;
+  top: 3rem;
+  place-self: center;
+}
+
+@keyframes rotate {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}

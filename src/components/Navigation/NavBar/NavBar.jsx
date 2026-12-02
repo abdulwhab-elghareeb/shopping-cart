@@ -3,7 +3,8 @@ import styles from "./NavBar.module.css";
 import ShoppingCart from "lucide-react/icons/shopping-cart";
 
 export default function NavBar({ productsCount }) {
-  const applyActiveStyles = ({ isActive }) => isActive && styles.active;
+  const applyActiveStyles = ({ isActive }) =>
+    isActive ? styles.active : undefined;
 
   return (
     <ul className={styles.navBar}>
