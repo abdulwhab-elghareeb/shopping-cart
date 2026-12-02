@@ -25,3 +25,7 @@
 .shoppingCart {
   margin-inline-end: 0.4rem;
 }
+
+.active {
+  text-decoration: underline;
+}
