@@ -13,10 +13,11 @@ export default function ProductCard({ product }) {
         src={product.image}
         width={380}
         height={230}
+        alt=""
         className={styles.img}
       />
       <h3>{product.title}</h3>
-      <p className={styles.price}>
+      <p className={styles.shopProductPrice}>
         <strong>
           <span>Price</span>
           {product.price}

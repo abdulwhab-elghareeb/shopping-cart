@@ -12,9 +12,11 @@ export default function NavBar({ productsCount }) {
         <Link to="/shop">Shop</Link>
       </li>
       <li>
-        <Link to="/cart" aria-label="Cart Page">
+        <Link to="/cart" aria-label="Cart">
           <ShoppingCart strokeWidth={1.5} className={styles.shoppingCart} />
-          {productsCount}
+          <span aria-label="Current Products Number" aria-live="polite">
+            {productsCount}
+          </span>
         </Link>
       </li>
     </ul>

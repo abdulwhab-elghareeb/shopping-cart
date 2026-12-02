@@ -12,7 +12,6 @@
 }
 
 .price {
-  font-size: 1.3rem;
   color: var(--price-color);
 
   span {
@@ -27,6 +26,11 @@
   }
 }
 
+.shopProductPrice {
+  composes: price;
+  font-size: 1.3rem;
+}
+
 .img {
   background-color: var(--card-img-bg);
   border-radius: 1rem;
@@ -34,20 +38,26 @@
   object-fit: contain;
 }
 
-.addToCart {
+.btn {
   width: 100%;
   padding: 0.9rem;
   border-radius: 1rem;
   border-style: none;
   font-weight: 500;
-  background-color: hsl(97, 100%, 87%);
-  
-  transition: opacity 200ms, translate 200ms;
+
+  transition:
+    opacity 200ms,
+    translate 200ms;
 
   &:hover {
     opacity: 0.8;
   }
   &:active {
-   translate: 0 0.1rem;
+    translate: 0 0.1rem;
   }
+}
+
+.addToCart {
+  composes: btn;
+  background-color: hsl(97, 100%, 87%);
 }

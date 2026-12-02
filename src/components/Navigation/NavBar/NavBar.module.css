@@ -15,7 +15,7 @@
     text-align: center;
 
     &::before {
-      content: counter(linksCounter, decimal-leading-zero);
+      content: counter(linksCounter, decimal-leading-zero) / "";
       margin-inline-end: 0.4rem;
       font-size: 0.9rem;
     }

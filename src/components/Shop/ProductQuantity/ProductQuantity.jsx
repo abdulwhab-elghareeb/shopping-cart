@@ -8,6 +8,7 @@ export default function ProductQuantity({
   setQuantity,
   min = 1,
   max = 99,
+  className,
 }) {
   const isValueInRange = (value) => value >= min && value <= max;
 
@@ -36,7 +37,7 @@ export default function ProductQuantity({
   }
 
   return (
-    <div className={styles.productQuantity}>
+    <div className={styles.productQuantity + " " + className}>
       <button onClick={handleDecrement} aria-label="Decrement">
         <ChevronLeft />
       </button>

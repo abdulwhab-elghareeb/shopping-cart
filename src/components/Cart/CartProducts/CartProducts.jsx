@@ -1,4 +1,4 @@
-import CartProductCard from "../CartProductCard";
+import CartProductCard from "../CartProduct/CartProduct";
 import styles from "./CartProducts.module.css";
 
 export default function CartProducts({ cart }) {
