@@ -1,22 +1,25 @@
 .navBar {
   composes: wrapper from "../../../global-styles/globals.css";
-
   counter-reset: linksCounter;
 
   display: flex;
-  padding: 0 5rem;
-  justify-content: space-evenly;
+  padding: 1rem 3rem;
+  margin-inline: auto;
 
+  max-width: max-content;
+  position: sticky;
+  z-index: 2;
+  top: 1rem;
+
+  background-color: hsl(0 0 99);
+  box-shadow: var(--shadow);
+  border-radius: 1rem;
   font-size: 1.2rem;
 
   a {
-    counter-increment: linksCounter;
-    position: relative;
-
-    color: black;
     text-align: center;
-
-    transition: opacity 200ms;
+    padding: 0.7rem 2rem;
+    counter-increment: linksCounter;
 
     &::before {
       content: counter(linksCounter, decimal-leading-zero) / "";
@@ -24,14 +27,40 @@
       font-size: 0.9rem;
     }
 
-    &:hover {
-      opacity: 0.7;
+    &:is(:hover, .active) {
+      anchor-name: --current-link;
     }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+
+    position-anchor: --current-link;
+    top: anchor(top);
+    right: anchor(right);
+    left: anchor(left);
+
+    height: 0.2rem;
+    background-color: var(--text-primary);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: inset-inline 300ms;
+    }
+  }
+
+  /* remove the anchor from the active link when there is another link hovered on so it can track that */
+  &:has(a:hover) a.active:not(:hover) {
+    anchor-name: none;
   }
 }
 
 .shoppingCart {
   margin-inline-end: 0.4rem;
+
+  + span {
+    position: absolute;
+  }
 }
 
 .active {
