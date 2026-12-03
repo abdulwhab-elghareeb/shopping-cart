@@ -19,24 +19,25 @@ export default function App() {
     } else {
       newProduct.quantity = quantity;
       newCart.push(newProduct);
+      setCart(newCart);
     }
-
-    setCart(newCart);
   }
 
   function updateQuantity(toBeUpdated, newQuantity) {
     if (newQuantity > 99) newQuantity = 99;
 
-    const newCart = [...cart];
-
-    setCart(
-      newCart.map((product) => {
-        if (product.id === toBeUpdated.id) {
-          product.quantity = newQuantity;
-        }
-        return product;
-      }),
+    const updatedCart = cart.map((product) =>
+      product.id === toBeUpdated.id
+        ? { ...product, quantity: newQuantity }
+        : product,
     );
+
+    // if nothing updated; return to avoid unnecessary render
+    if (cart.every((prod, i) => prod.quantity === updatedCart[i].quantity)) {
+      return;
+    }
+
+    setCart(updatedCart);
   }
 
   function removeProduct(toBeRemoved) {
