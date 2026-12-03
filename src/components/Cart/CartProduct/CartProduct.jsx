@@ -17,14 +17,14 @@ export default function CartProduct({ product }) {
           src={product.image}
           width={120}
           height={120}
-          alt=""
+          alt={product.altText}
         />
         <p className={styles.title}>
           <strong>{product.title}</strong>
         </p>
         <p className={styles.price}>
           <strong>
-          <span>Total Price</span>
+          <span>Product Price</span>
             {productTotal}
             <abbr>$</abbr>
           </strong>

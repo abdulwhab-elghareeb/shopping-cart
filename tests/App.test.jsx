@@ -32,7 +32,7 @@ describe("App component", () => {
     const router = createMemoryRouter(routes, { initialEntries: ["/shop"] });
     render(<RouterProvider router={router} />);
 
-    const cart = await screen.findByText(/cart/i);
+    const cart = await screen.findByLabelText(/cart/i);
     const [increment1] = screen.getAllByLabelText(/increment/i);
     const [decrement1] = screen.getAllByLabelText(/decrement/i);
     const [quantityInput1, quantityInput2] = screen.getAllByRole("spinbutton");
@@ -42,19 +42,19 @@ describe("App component", () => {
     expect(quantityInput1).toHaveValue(2);
 
     await user.click(add1);
-    expect(cart).toHaveTextContent(/cart 2/i);
+    expect(cart).toHaveTextContent(2);
 
     await user.click(decrement1);
     expect(quantityInput1).toHaveValue(1);
 
     await user.click(add1);
-    expect(cart).toHaveTextContent(/cart 3/i);
+    expect(cart).toHaveTextContent(3);
 
     await user.type(quantityInput2, "1");
     expect(quantityInput2).toHaveValue(11);
 
     await user.click(add2);
-    expect(cart).toHaveTextContent(/cart 14/i);
+    expect(cart).toHaveTextContent(14);
   });
 
   it("allows updating the quantity or removing the product from cart page", async () => {
@@ -62,12 +62,12 @@ describe("App component", () => {
     const router = createMemoryRouter(routes, { initialEntries: ["/shop"] });
     render(<RouterProvider router={router} />);
 
-    const cart = await screen.findByText(/cart/i);
+    const cart = await screen.findByLabelText(/cart/i);
     const [bazProductAdd, barProductAdd] = screen.getAllByText(/add/i);
 
     await user.click(bazProductAdd);
     await user.click(barProductAdd);
-    expect(cart).toHaveTextContent(/cart 2/i);
+    expect(cart).toHaveTextContent(2);
 
     await user.click(cart);
     expect(screen.getByText(/baz/i)).toBeInTheDocument();
@@ -79,11 +79,11 @@ describe("App component", () => {
 
     await user.click(bazIncrement);
     expect(bazCartQuantity).toHaveValue(2);
-    expect(cart).toHaveTextContent(/cart 3/i);
+    expect(cart).toHaveTextContent(3);
 
     await user.click(bazRemove);
     expect(screen.queryByText(/baz/i)).not.toBeInTheDocument();
-    expect(cart).toHaveTextContent(/cart 1/i);
+    expect(cart).toHaveTextContent(1);
   });
 
   it("caps the product quantity at 99", async () => {
@@ -107,16 +107,16 @@ describe("App component", () => {
     const router = createMemoryRouter(routes, { initialEntries: ["/shop"] });
     render(<RouterProvider router={router} />);
 
-    const cart = await screen.findByText(/cart/i);
+    const cart = await screen.findByLabelText(/cart/i);
     const bazProductAdd = screen.getByText(/add/i);
     const bazDecrement = screen.getByLabelText(/decrement/i);
 
     await user.click(bazDecrement);
     await user.click(bazProductAdd);
-    expect(cart).toHaveTextContent(/cart 99/i);
+    expect(cart).toHaveTextContent(99);
 
     await user.click(bazProductAdd);
-    expect(cart).toHaveTextContent(/cart 99/i);
+    expect(cart).toHaveTextContent(99);
 
     await user.click(cart);
     expect(screen.getByText(/baz/i)).toBeInTheDocument();
@@ -130,7 +130,7 @@ describe("App component", () => {
     const router = createMemoryRouter(routes, { initialEntries: ["/shop"] });
     render(<RouterProvider router={router} />);
 
-    const cart = await screen.findByText(/cart/i);
+    const cart = await screen.findByLabelText(/cart/i);
 
     await user.click(screen.getByLabelText(/increment/i));
     await user.click(screen.getByText(/add/i));
@@ -144,7 +144,7 @@ describe("App component", () => {
     await user.click(screen.getByLabelText(/increment/i));
     await user.click(screen.getByText(/add/i));
 
-    expect(cart).toHaveTextContent(/cart 2/i);
+    expect(cart).toHaveTextContent(2);
 
     await user.click(cart);
 

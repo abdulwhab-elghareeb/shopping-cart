@@ -28,9 +28,9 @@ describe("Products component", () => {
   it("renders loading while the api request is in progress", async () => {
     render(<Products />);
 
-    expect(screen.getByText(/loading/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/loading/i)).toBeInTheDocument();
 
-    await waitForElementToBeRemoved(() => screen.getByText(/loading/i));
+    await waitForElementToBeRemoved(() => screen.getByLabelText(/loading/i));
   });
 
   it("renders the product when the api request successes", async () => {

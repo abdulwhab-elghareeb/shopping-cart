@@ -15,7 +15,7 @@ describe("CardProducts component", () => {
 
     const spy = vi
       .spyOn(
-        await import("../../src/components/Cart/CartProductCard"),
+        await import("../../src/components/Cart/CartProduct/CartProduct"),
         "default",
       )
       .mockImplementation(() => null);

@@ -13,7 +13,7 @@ export default function ProductCard({ product }) {
         src={product.image}
         width={380}
         height={230}
-        alt=""
+        alt={product.altText}
         className={styles.img}
       />
       <h3>{product.title}</h3>

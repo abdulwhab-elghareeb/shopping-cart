@@ -33,7 +33,7 @@ describe("NavBar component", () => {
       /shop/i,
     );
 
-    await user.click(screen.getByText(/cart/i));
+    await user.click(screen.getByLabelText(/cart/i));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /cart/i,
     );

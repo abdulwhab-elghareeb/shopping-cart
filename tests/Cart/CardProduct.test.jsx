@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import CartProductCard from "../../src/components/Cart/CartProductCard";
+import CartProduct from "../../src/components/Cart/CartProduct/CartProduct";
 
 vi.mock("react-router", () => ({
   useOutletContext: () => ({
@@ -8,7 +8,7 @@ vi.mock("react-router", () => ({
   }),
 }));
 
-describe("CardProductCard component", () => {
+describe("CardProduct component", () => {
   it("displays the values of a product and displays a delete button correctly", () => {
     const product = {
       title: "Something",
@@ -17,14 +17,14 @@ describe("CardProductCard component", () => {
       quantity: 100,
     };
 
-    render(<CartProductCard product={product} />);
+    render(<CartProduct product={product} />);
 
     expect(screen.getByText(product.title)).toBeInTheDocument();
     expect(
       screen.getByText(new RegExp(product.price, "i")),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(new RegExp(product.quantity, "i")),
+      screen.getByDisplayValue(new RegExp(product.quantity, "i")),
     ).toBeInTheDocument();
     expect(screen.getByRole("img").src).toContain(product.image);
     expect(screen.getByText(/remove/i)).toBeInTheDocument();
