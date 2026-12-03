@@ -1,0 +1,15 @@
+.errorPage {
+  position: relative;
+  place-self: center;
+  text-align: center;
+  
+  h1 {
+    margin-block-end: 1.4rem;
+  }
+}
+
+.homeLink {
+  composes: btn from "../Shop/ProductCard/ProductCard.module.css";
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
+}

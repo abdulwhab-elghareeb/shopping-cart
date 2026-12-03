@@ -1,12 +1,12 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider, MemoryRouter } from "react-router";
 import routes from "../../src/routes";
-import * as NavBarModule from "../../src/components/Navigation/NavBar/NavBar";
 import ErrorPage from "../../src/components/Error/ErrorPage";
+import userEvent from "@testing-library/user-event";
 
 describe("ErrorPage", () => {
-  it("renders an h1, an h2 and an img", () => {
+  it("renders an h1 and a link", () => {
     render(
       <MemoryRouter>
         <ErrorPage />
@@ -14,19 +14,18 @@ describe("ErrorPage", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
-    expect(screen.getByRole("img")).toBeInTheDocument();
+    expect(screen.getByRole("link")).toBeInTheDocument();
   });
 
   it("renders the NavBar", async () => {
+    const user = userEvent.setup();
     const router = createMemoryRouter(routes, {
       initialEntries: ["/non-existing-route"],
     });
 
-    const navSpy = vi.spyOn(NavBarModule, "default");
-
     render(<RouterProvider router={router} />);
 
-    expect(navSpy).toHaveBeenCalled();
+    await user.click(screen.getByRole("link"));
+    expect(screen.getByText(/exorb/i)).toBeInTheDocument();
   });
 });

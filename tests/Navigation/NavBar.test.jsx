@@ -25,10 +25,10 @@ describe("NavBar component", () => {
 
     await user.click(screen.getByText(/home/i));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
-      /placeholder/i,
+      /exorb/i,
     );
 
-    await user.click(screen.getByText(/shop/i));
+    await user.click(screen.getByText(/shop$/i));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       /shop/i,
     );
