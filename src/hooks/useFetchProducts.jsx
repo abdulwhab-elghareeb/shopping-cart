@@ -39,7 +39,11 @@ export default function useFetchProducts() {
 
         setProducts(
           productsData.map((product) => {
-            return { ...product, quantity: 0, altText: ALTTEXT[product.id] };
+            return {
+              ...product,
+              quantity: 0,
+              altText: ALTTEXT[product.id - 1],
+            };
           }),
         );
       } catch (error) {

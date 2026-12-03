@@ -10,7 +10,7 @@ export default function CartPage() {
   );
 
   return (
-    <main className="wrapper">
+    <main>
       <h1>Cart</h1>
       {cart.length ? (
         <>

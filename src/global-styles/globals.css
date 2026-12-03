@@ -1,17 +1,15 @@
 :root {
   scrollbar-gutter: stable;
   scrollbar-color: hsl(from var(--text-primary) h s calc(l + 15)) transparent;
-}
 
-.wrapper {
-  max-width: 1624px;
-
-  margin: 1rem auto;
-  padding: 3rem;
+  color-scheme: light dark;
 }
 
 body {
-  padding: 1rem;
+  max-width: 1624px;
+
+  margin: 1rem auto;
+  padding: 1rem 2rem;
   color: var(--text-primary);
 
   font-family:

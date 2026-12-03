@@ -1,0 +1,54 @@
+@import url(https://fonts.googleapis.com/css?family=Lobster:regular);
+
+.homePage {
+  text-align: center;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: strike-through 400ms forwards;
+  }
+
+  h1 {
+    font-family: "Lobstar";
+    font-size: 6rem;
+    font-style: italic;
+
+    max-width: max-content;
+    margin-inline: auto;
+    margin-block-end: 0.5rem;
+
+    position: relative;
+    &::after {
+      content: "";
+      border: 2px solid var(--text-primary);
+      position: absolute;
+      inset: 0 0 0 -1rem;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transform-origin: left;
+        animation: line-through both 600ms;
+        animation-delay: 300ms;
+      }
+    }
+  }
+
+  p {
+    font-size: 2rem;
+    max-width: 19ch;
+    margin-inline: auto;
+    margin-block-end: 2rem;
+  }
+}
+
+.shopLink {
+  composes: btn from "../Shop/ProductCard/ProductCard.module.css";
+  box-shadow: var(--shadow);
+  color: var(--text-primary);
+}
+
+@keyframes line-through {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1.05 1;
+  }
+}

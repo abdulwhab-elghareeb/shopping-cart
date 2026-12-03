@@ -5,7 +5,7 @@
   }
   appearance: textfield;
 
-  border-radius: 1rem;
+  border-radius: var(--border-radius);
   border-style: solid;
 
   padding: 0.2rem 0.5rem;

@@ -1,6 +1,11 @@
 :root {
-  --text-primary: hsl(0 0 20);
-  --price-color: hsl(97, 56%, 26%);
-  --card-img-bg: hsl(0, 0%, 93%);
-  --shadow: rgba(99, 99, 99, 0.2) 0px 1px 6px 0px;
+  --text-primary: light-dark(hsl(0 0 20), hsl(34, 78%, 91%));
+  --price-color: light-dark(hsl(97, 56%, 26%), hsl(97, 56%, 50%));
+  --card-img-bg: light-dark(hsl(0, 0%, 93%), hsl(0, 0%, 14%));
+  --shadow: light-dark(hsla(0, 0%, 39%, 0.2), hsla(0, 0%, 99%, 0.2)) 0px 1px 6px
+    0px;
+  --border-radius: 0.7rem;
+  --add-btn-bg: light-dark(hsl(97, 100%, 87%), hsl(97, 100%, 77%));
+  --remove-btn-bg: light-dark(hsl(0, 100%, 87%), hsl(0, 100%, 67%));
+  --btn-text: light-dark(var(--text-primary), var(--card-img-bg));
 }
