@@ -1,6 +1,9 @@
 # Shopping Cart
 
 **React, CSS, and HTML**
+![Page preview](./public/shopping-cart-kbl.pages.dev_shop.png)
+
+### [Live](https://shopping-cart-kbl.pages.dev/) <-
 
 ## Credits
 
