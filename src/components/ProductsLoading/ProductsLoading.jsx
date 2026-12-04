@@ -12,7 +12,7 @@ export default function ProductsLoading() {
         <p>Loading...</p>
       ) : (
         <LoaderPinwheel
-          size="150px"
+          size="clamp(3rem, 2rem + 10svw, 8rem)"
           strokeWidth={1}
           aria-label="Loading Products"
         ></LoaderPinwheel>

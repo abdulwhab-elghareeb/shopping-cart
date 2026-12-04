@@ -14,10 +14,12 @@
 }
 
 body {
-  max-width: 1624px;
+  position: relative;
+  max-width: 1600px;
+  min-height: 100svh;
 
-  margin: 1rem auto;
-  padding: 1rem 2rem;
+  margin-inline: auto;
+  padding: 1rem;
   color: var(--text-primary);
 
   font-family:

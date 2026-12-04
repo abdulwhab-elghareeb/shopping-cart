@@ -2,6 +2,16 @@
   display: flex;
   gap: 1rem 2rem;
   place-items: center;
+
+  @media (max-width: 550px) {
+    flex-direction: column;
+    text-align: center;
+
+    .controllers {
+      margin-inline-start: 0;
+      margin-block-start: 1rem;
+    }
+  }
 }
 
 .controllers {

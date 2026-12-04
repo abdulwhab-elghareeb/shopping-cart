@@ -1,25 +1,45 @@
 .toggler {
-  min-width: 3.2rem;
-  min-height: 3.2rem;
+  min-width: clamp(2.6rem, 0.2rem + 5svw, 3.2rem);
+  min-height: clamp(2.6rem, 0.2rem + 5svw, 3.2rem);
   position: absolute;
-  top: 2rem;
-  right: 2rem;
+  top: 1.8rem;
+  right: 1rem;
   border-radius: 50%;
   border-style: none;
   box-shadow: var(--shadow);
   background-color: light-dark(hsl(39, 100%, 80%), hsl(240, 100%, 77%));
   color: var(--text-primary);
+
+  @media (max-width: 550px) {
+    position: fixed;
+    top: auto;
+    bottom: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-new(root) {
-    animation: rotate both 700ms;
+    animation: circle-in-top both 600ms;
+
+    @media (max-width: 550px) {
+      animation: circle-in-bottom both 600ms;
+    }
   }
 }
 
-@keyframes rotate {
+@keyframes circle-in-top {
   from {
-    clip-path: circle(15% at 100% 0%);
+    clip-path: circle(15% at 95% 0%);
+  }
+  to {
+    clip-path: circle(75%);
+  }
+}
+@keyframes circle-in-bottom {
+  from {
+    clip-path: circle(15% at 95% 100%);
   }
   to {
     clip-path: circle(75%);

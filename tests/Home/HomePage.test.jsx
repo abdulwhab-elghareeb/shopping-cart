@@ -23,6 +23,8 @@ describe("HomePage component", () => {
     render(<RouterProvider router={createMemoryRouter(routes)} />);
 
     await user.click(screen.getByText(/shop now!/i));
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/shop/i);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      /shop/i,
+    );
   });
 });

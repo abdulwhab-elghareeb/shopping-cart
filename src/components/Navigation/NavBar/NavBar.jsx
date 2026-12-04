@@ -7,8 +7,8 @@ export default function NavBar({ productsCount }) {
     isActive ? styles.active : undefined;
 
   return (
-    <nav>
-      <ul className={styles.navBar}>
+    <nav className={styles.navBar}>
+      <ul className={styles.list}>
         <li>
           <NavLink to="/" className={applyActiveStyles}>
             Home
