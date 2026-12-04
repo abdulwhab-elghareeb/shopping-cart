@@ -13,6 +13,7 @@ export default function ThemeToggler() {
       className={styles.toggler}
       data-theme={theme}
       id="theme-toggler"
+      aria-label={`${theme} theme`}
       onClick={() =>
         document.startViewTransition(() => setIsDarkTheme(!isDarkTheme))
       }
