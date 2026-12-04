@@ -22,7 +22,7 @@
 
       @media (prefers-reduced-motion: no-preference) {
         transform-origin: left;
-        animation: line-through both 600ms;
+        animation: border-through both 600ms;
         animation-delay: 300ms;
       }
     }
@@ -42,7 +42,7 @@
   color: var(--text-primary);
 }
 
-@keyframes line-through {
+@keyframes border-through {
   from {
     scale: 0 1;
   }
