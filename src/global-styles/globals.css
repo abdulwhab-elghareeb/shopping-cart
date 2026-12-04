@@ -1,5 +1,3 @@
-@import url(https://fonts.googleapis.com/css?family=Lobster:regular);
-
 :root {
   scrollbar-gutter: stable;
   scrollbar-color: hsl(from var(--text-primary) h s calc(l + 15)) transparent;

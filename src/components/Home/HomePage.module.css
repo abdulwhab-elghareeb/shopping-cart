@@ -5,7 +5,7 @@
   }
 
   h1 {
-    font-family: "Lobster";
+    font-family: initial;
     font-size: 6rem;
     font-style: italic;
 
