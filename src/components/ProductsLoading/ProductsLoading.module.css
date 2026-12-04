@@ -1,5 +1,8 @@
 .loader {
-  animation: rotate 1s linear infinite;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rotate 1s linear infinite;
+  }
+  font-size: 2rem;
   position: relative;
   top: 3rem;
   place-self: center;

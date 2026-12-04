@@ -3,6 +3,14 @@
   scrollbar-color: hsl(from var(--text-primary) h s calc(l + 15)) transparent;
 
   color-scheme: light dark;
+
+  &:has(#theme-toggler[data-theme="light"]) {
+    color-scheme: light;
+  }
+
+  &:has(#theme-toggler[data-theme="dark"]) {
+    color-scheme: dark;
+  }
 }
 
 body {

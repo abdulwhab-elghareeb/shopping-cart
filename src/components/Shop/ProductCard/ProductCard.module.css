@@ -13,7 +13,9 @@
 
   :has(> &) {
     animation: fade-in 200ms both;
-    animation-delay: calc(sibling-index() * 70ms - 70ms);
+    @media (prefers-reduced-motion: no-preference) {
+      animation-delay: calc(sibling-index() * 70ms - 70ms);
+    }
   }
 }
 
@@ -47,7 +49,7 @@
 
 .btn {
   width: 100%;
-  padding: 0.9rem 1.6rem;
+  padding: 1rem 1.6rem;
   border-radius: var(--border-radius);
   border-style: none;
   font-weight: 500;

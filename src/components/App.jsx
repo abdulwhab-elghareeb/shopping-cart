@@ -3,6 +3,7 @@ import "../global-styles/globals.css";
 import { Outlet } from "react-router";
 import NavBar from "./Navigation/NavBar/NavBar";
 import { useState } from "react";
+import ThemeToggler from "./ThemeToggler/ThemeToggler";
 
 export default function App() {
   const [cart, setCart] = useState([]);
@@ -52,6 +53,7 @@ export default function App() {
   return (
     <>
       <NavBar productsCount={productsCount} />
+      <ThemeToggler />
       <Outlet context={{ cart, addToCart, updateQuantity, removeProduct }} />
     </>
   );

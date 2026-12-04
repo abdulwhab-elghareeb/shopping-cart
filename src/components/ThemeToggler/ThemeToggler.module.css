@@ -1,0 +1,27 @@
+.toggler {
+  min-width: 3.2rem;
+  min-height: 3.2rem;
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  border-radius: 50%;
+  border-style: none;
+  box-shadow: var(--shadow);
+  background-color: light-dark(hsl(39, 100%, 80%), hsl(240, 100%, 77%));
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(root) {
+    animation: rotate both 700ms;
+  }
+}
+
+@keyframes rotate {
+  from {
+    clip-path: circle(15% at 100% 0%);
+  }
+  to {
+    clip-path: circle(75%);
+  }
+}
