@@ -16,7 +16,7 @@
   counter-reset: linksCounter;
 
   display: flex;
-  padding: 0.5rem 1.8rem 0 0.5rem;
+  padding: 0.5rem 1.8rem 0.5rem 0.5rem;
 
   background-color: hsl(from var(--card-img-bg) h s calc(l + 5));
   box-shadow: var(--shadow);
