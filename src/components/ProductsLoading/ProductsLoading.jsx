@@ -2,9 +2,8 @@ import { LoaderPinwheel } from "lucide-react";
 import styles from "./ProductsLoading.module.css";
 
 export default function ProductsLoading() {
-  const prefersReducedMotion = window.matchMedia && window.matchMedia(
-    "(prefers-reduced-motion: reduced)",
-  );
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduced)");
 
   return (
     <div className={styles.loader}>

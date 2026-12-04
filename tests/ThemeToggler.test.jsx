@@ -19,10 +19,9 @@ describe("ThemeToggler component", () => {
     const btn = screen.getByRole("button");
 
     expect(btn.ariaLabel).toBe("light theme");
-    expect(btn.dataset.theme).toBe("light")
+    expect(btn.dataset.theme).toBe("light");
     await user.click(btn);
     expect(btn.ariaLabel).toBe("dark theme");
-    expect(btn.dataset.theme).toBe("dark")
-
+    expect(btn.dataset.theme).toBe("dark");
   });
 });
