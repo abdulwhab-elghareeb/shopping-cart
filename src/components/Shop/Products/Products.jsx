@@ -6,7 +6,6 @@ import styles from "./Products.module.css";
 export default function Products() {
   const { products, setProducts, error, loading } = useFetchProducts();
 
-  // TODO: show the loading on the cards instead
   if (loading) return <ProductsLoading />;
   if (error) return <p>{error.message}</p>;
 

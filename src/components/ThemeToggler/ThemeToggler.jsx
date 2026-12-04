@@ -3,7 +3,7 @@ import { Moon, Sun } from "lucide-react";
 import styles from "./ThemeToggler.module.css";
 
 export default function ThemeToggler() {
-  const prefersDarkTheme = window.matchMedia("(prefers-color-schema: dark)");
+  const prefersDarkTheme = window.matchMedia("(prefers-color-scheme: dark)");
   const [isDarkTheme, setIsDarkTheme] = useState(prefersDarkTheme.matches);
 
   const icon = isDarkTheme ? <Moon size={30} /> : <Sun size={30} />;
