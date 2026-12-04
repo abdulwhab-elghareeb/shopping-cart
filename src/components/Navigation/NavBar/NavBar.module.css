@@ -85,10 +85,6 @@
   height: clamp(0.9rem, 0.5rem + 1vw, 1.5rem);
   margin-inline-end: 0.4rem;
   margin-block-end: 0.3rem;
-
-  + span {
-    position: absolute;
-  }
 }
 
 .active {
